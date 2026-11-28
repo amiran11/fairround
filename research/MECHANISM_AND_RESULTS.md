@@ -54,8 +54,8 @@ This is exactly what an attacker would do, and we published every step with tran
   from the founder and invited testers. Most inbound contact on X was people selling reach
   (paid promotion, "community growth", engagement pods), not users. Details in the
   [observation log](OBSERVATIONS.md).
-- **Market.** An open Uniswap pool (148 vUNRIG at about 0.01 ETH, sell-only, opened 22 Nov):
-  0 swaps so far.
+- **Market.** An open Uniswap pool, 22–28 Nov: first 148 vUNRIG sell-only at about 0.01 ETH,
+  then a small two-sided position with ETH in it. 0 swaps in 12 days, in either setup.
 - **No attack was ever attempted on-chain**, so swarm resistance is unproven, not demonstrated.
   The likely reason: nothing of value to extract.
 - **Wallet scanners.** MetaMask flagged vUNRIG "Malicious" because the burn-by-transfer looks
