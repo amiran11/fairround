@@ -85,6 +85,25 @@ the same evening. On **20 Nov 2026** Blockaid marked the vUNRIG address as benig
 warning should clear within 24 hours. From report to review: about two days. The lesson for the
 next version stands: a native burn avoids the drainer-like pattern altogether.
 
+## The pool test (22–28 Nov 2026)
+
+After Blockaid cleared vUNRIG, the recipient wallet (Account 3, the only vUNRIG holder) opened a
+Uniswap v4 pool on Arbitrum One (ETH / vUNRIG, 0.25% fee tier), announced publicly with a closing
+date. No paid promotion.
+
+| Phase | Dates | Setup | Swaps |
+|---|---|---|---|
+| 1 | 22–24 Nov | 148 vUNRIG, sell-only, in a narrow range at 0.0100–0.0101 ETH each. Starting price 0.0097 ETH. No ETH under it. | 0 |
+| 2 | 24–28 Nov | After two days with no takers, replaced with a two-sided position: about 0.824 vUNRIG and 0.008 ETH across a wide range (0.00485–0.0194 ETH), so there was ETH in the pool that anyone, people or bots, could trade against. | 0 |
+| Closed | 28 Nov | Liquidity removed in full, as announced. Fees earned: 0. | |
+
+Transactions (Account 3): to be added.
+
+**Result:** 12 days, two setups, no trade. Neither a fixed offer nor ETH sitting in an open pool
+drew a single swap. With almost no outside users (see the observation log), the test measures
+reach more than demand: few people saw the offer at all. It also suggests bots ignore a pool too
+small to be worth the gas.
+
 ## What this shows (so far)
 
 - **In a listing one person fully owns, the rules can't protect anyone, because there's nobody
