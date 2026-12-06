@@ -1,5 +1,15 @@
 # Deploy: open gates (OpenVerifierV3)
 
+> **Status (7 Dec 2026):** deployed and scheduled; execute from Wed 9 Dec, about 01:00 Tbilisi.
+> - OpenVerifierV3 `0xBd47FBF9A9bf3C2311872319eD5313ee9C785698` (block 530893863, tx
+>   `0xae5b4655c02c7bd8c2c7836b96a8b0da6436c2606647ad213b310cb87aaaae10`), verified on Arbiscan
+>   and Sourcify
+> - Timelock `schedule` tx `0x187c3979e778a10e09e120e0b003236b9fb9d45a5e3c144ef96634705e6822ee`
+>   (block 530895978, sent through MetaMask's delegation contract), operation id
+>   `0xdd0fc62fe4314e87db3dff62be471b755d8ad4f5dcd5f6cd207beace8f3b1878`, salt `…02`, delay 172800
+> - Call data `setVerifier(V3, true)`:
+>   `0xac9b5671000000000000000000000000bd47fbf9a9bf3c2311872319ed5313ee9c7856980000000000000000000000000000000000000000000000000000000000000001`
+
 Removes the 0.0083 ETH minimum balance for verifying a wallet. Anyone with an ordinary wallet and
 enough ETH for gas can verify and claim the free UNRIG. Everything else stays: ordinary wallets
 only, at most 50 new wallets an hour, the guardian's pause switch, and all the procedural rules
