@@ -34,7 +34,7 @@ export default function Rules() {
 
         <h2 className="h2">{t("Risks, and how they are handled")}</h2>
         <dl className="stack-sm">
-          <div><dt className="strong">{t("One person, many wallets.")}</dt><dd style={{ margin: 0 }}>{t("Verification checks a wallet's balance, not who owns it, so one person can verify several wallets. To slow this down, only ordinary wallets can verify, each needs 0.0083 ETH, at most 50 can verify an hour, and new verifications can be paused. Real-money launches will need proof of personhood.")}</dd></div>
+          <div><dt className="strong">{t("One person, many wallets.")}</dt><dd style={{ margin: 0 }}>{t("Verification doesn't check who owns a wallet, so one person can verify several. To slow this down, only ordinary wallets can verify, at most 50 an hour, and new verifications can be paused. There's no minimum balance: protection comes from the rules after entry. Real-money launches will need proof of personhood.")}</dd></div>
           <div><dt className="strong">{t("A rich buyer taking over a project.")}</dt><dd style={{ margin: 0 }}>{t("Someone with a lot of UNRIG can buy a majority. They can't do it quickly or quietly: a round sells at most 150 units, every bid is public, and everyone in a round pays the same price. Whatever they pay becomes the project's capital, which they can't take back out without the holders' vote.")}</dd></div>
           <div><dt className="strong">{t("A project lead misusing project money.")}</dt><dd style={{ margin: 0 }}>{t("The project lead can only propose. Every payment, sale or investment is voted on by holders, the project lead can't vote on their own proposal, an approved proposal waits 5 days before it runs, at most 5% of a bucket can be spent per term, and holders can vote the project lead out.")}</dd></div>
           <div><dt className="strong">{t("Bugs in the contracts.")}</dt><dd style={{ margin: 0 }}>{t("The contracts were reviewed in several rounds by AI agents, every finding was fixed and tested, and the full record is public. There has been no paid external audit. The contracts can't be upgraded, so the code you see on Arbiscan is the code that runs.")}</dd></div>
@@ -53,8 +53,8 @@ export default function Rules() {
         </ol>
 
         <h2 className="h2">{t("Investors and UNRIG test credits")}</h2>
-        <p>{t("A wallet becomes a investor by verifying itself: only ordinary wallets can, the contract checks that it holds at least 0.0083 ETH on {network} (nothing is taken), and at most 50 wallets an hour can verify. Each investor then claims 1,000 UNRIG, once. There are {max} investor places.", { network: ACTIVE_NETWORK.label, max: maxCit })}</p>
-        <p>{t("This makes creating wallets cost something, but one person can still verify several. Telling people apart needs real identity checks, which this demo doesn't have yet.")}</p>
+        <p>{t("A wallet becomes an investor by verifying itself on {network}: only ordinary wallets can, there's no minimum balance (you pay only gas), and at most 50 wallets an hour can verify. Each investor then claims 1,000 UNRIG, once. There are {max} investor places.", { network: ACTIVE_NETWORK.label, max: maxCit })}</p>
+        <p>{t("This makes creating wallets slow, but one person can still verify several. Telling people apart needs real identity checks, which this demo doesn't have yet.")}</p>
         <p>{t("UNRIG can't be sent between wallets. It only moves between your wallet and the FairRound contracts: you bid with it, get refunds and dividends in it, and projects hold it.")}</p>
 
         <h2 className="h2">{t("Unit auctions")}</h2>

@@ -5,7 +5,7 @@
 // GovernanceV9     elections, terms, operating keys, recall
 // CompanyTreasuryV9 payments, sales and investments, all by shareholder vote
 // CompanyDividendsV9 the end-of-term dividend / reinvest vote
-// OpenVerifierV2   self-verification (InvestToken is shared with v8)
+// OpenVerifierV3   self-verification, no minimum balance (InvestToken is shared with v8)
 import {
   CONTRACT_ADDRESSES, getContract, getTokenInfo, sendTx, queryFilterChunked, ensureAllowance, getEthers, ACTIVE_NETWORK,
 } from "../web3.js";
@@ -27,7 +27,7 @@ const ra = (r) => getContract("RoundAuctionV9", r);
 const gov = (r) => getContract("GovernanceV9", r);
 const ct = (r) => getContract("CompanyTreasuryV9", r);
 const dv = (r) => getContract("CompanyDividendsV9", r);
-const ov = (r) => getContract("OpenVerifierV2", r);
+const ov = (r) => getContract("OpenVerifierV3", r);
 
 // ------------------------------------------------------------------ rules
 

@@ -30,7 +30,7 @@ export default function WhitePaper() {
           </section>
         ))}
         <p className="muted" style={{ marginTop: 48 }}>
-          {t("The mechanism runs as six contracts: InvestToken, OpenVerifierV2, RoundAuctionV9, GovernanceV9, CompanyTreasuryV9 and CompanyDividendsV9, owned by a 48-hour timelock. They are split apart because the whole mechanism doesn't fit in one contract.")}
+          {t("The mechanism runs as six contracts: InvestToken, OpenVerifierV3, RoundAuctionV9, GovernanceV9, CompanyTreasuryV9 and CompanyDividendsV9, owned by a 48-hour timelock. They are split apart because the whole mechanism doesn't fit in one contract.")}
         </p>
         <p className="row" style={{ marginTop: 24 }}>
           <a className="btn" href={LINKS.paper} target="_blank" rel="noreferrer">{t("Read the full paper on SSRN")}</a>

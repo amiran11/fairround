@@ -31,6 +31,8 @@ export const NETWORKS = {
       CompanyTreasuryV9: "0xD2107dEE7EA2E8038F7778f63Cf6Eee659dB1F29",
       CompanyDividendsV9: "0x91B05614ae7c6cA516820317aDf3D03cCa056C73",
       OpenVerifierV2: "0x0d07CB79b17229d6301E96dBfEDf09e76c9d68C7",
+      // Open gates, Dec 2026 (DEPLOY_OPEN_GATES.md): V2 without the minimum balance.
+      OpenVerifierV3: "0xBd47FBF9A9bf3C2311872319eD5313ee9C785698",
       FairRoundTimelock: "0x15FC689FD5ba86D3FC052E6E1E7b48623c17732A",
       // vUNRIG, 31 Oct 2026 (DEPLOY_VUNRIG.md): created only by burning UNRIG
       // that a holder vote released from a treasury.
@@ -91,6 +93,7 @@ import GovernanceV9ABI from "./contracts/GovernanceV9.json";
 import CompanyTreasuryV9ABI from "./contracts/CompanyTreasuryV9.json";
 import CompanyDividendsV9ABI from "./contracts/CompanyDividendsV9.json";
 import OpenVerifierV2ABI from "./contracts/OpenVerifierV2.json";
+import OpenVerifierV3ABI from "./contracts/OpenVerifierV3.json";
 import { track } from "./analytics.js";
 
 export const ABIS = {
@@ -102,6 +105,7 @@ export const ABIS = {
   CompanyTreasuryV9: CompanyTreasuryV9ABI,
   CompanyDividendsV9: CompanyDividendsV9ABI,
   OpenVerifierV2: OpenVerifierV2ABI,
+  OpenVerifierV3: OpenVerifierV3ABI,
 };
 
 // True once the v9 contracts are deployed and their addresses filled in.
@@ -233,7 +237,7 @@ export async function getPublicStats(provider) {
   const [citizenCount, maxCitizens] = await Promise.all([it.citizenCount(), it.maxCitizens()]);
   // UNRIG is closed-loop on this deployment: never freely tradable.
   const tradable = false;
-  const verifyOpen = await it.verifier(CONTRACT_ADDRESSES.OpenVerifierV2).catch(() => true);
+  const verifyOpen = await it.verifier(CONTRACT_ADDRESSES.OpenVerifierV3).catch(() => true);
   return { citizenCount, maxCitizens, tradable, verifyOpen };
 }
 
@@ -317,7 +321,12 @@ const ERROR_TEXT = [
   ["CT: voting closed", "Voting on this proposal has closed."],
   ["DV: that term's governor can't vote", "That term's project lead can't vote on its dividend."],
   ["DV: no shares at record date", "You held no units when this term ended, so you can't vote on its dividend."],
-  ["OV2: limit for this hour reached", "The 10 verifications for this hour are used up. Try again at the start of the next hour."],
+  ["OV3: limit for this hour reached", "The 50 verifications for this hour are used up. Try again at the start of the next hour."],
+  ["OV3: ordinary wallets only", "Only an ordinary wallet can verify, not a contract."],
+  ["OV3: paused", "Self-verification is switched off at the moment."],
+  ["OV3: already verified", "This wallet is already verified."],
+  ["OV3: already claimed", "This wallet has already claimed its UNRIG."],
+  ["OV2: limit for this hour reached", "The 50 verifications for this hour are used up. Try again at the start of the next hour."],
   ["OV2: ordinary wallets only", "Only an ordinary wallet can verify, not a contract."],
   ["OV2: insufficient ETH balance", "This wallet needs at least 0.0083 ETH on Arbitrum One to verify. Nothing is taken."],
   ["OV2: paused", "Self-verification is switched off at the moment."],
@@ -364,7 +373,7 @@ export function friendlyError(err) {
 // live rather than hardcoded, since MIN_BALANCE could change if
 // OpenVerifier is ever redeployed with a different threshold.
 export async function getVerifySelfEligibility(address, provider) {
-  const openVerifier = await getContract("OpenVerifierV2", provider);
+  const openVerifier = await getContract("OpenVerifierV3", provider);
   const [minBalance, currentBalance] = await Promise.all([
     openVerifier.MIN_BALANCE(),
     provider.getBalance(address),
@@ -372,7 +381,8 @@ export async function getVerifySelfEligibility(address, provider) {
   return {
     minBalance,
     currentBalance,
-    eligible: currentBalance >= minBalance,
+    // With no minimum (V3), the wallet still needs some ETH to pay gas.
+    eligible: minBalance === 0n ? currentBalance > 0n : currentBalance >= minBalance,
   };
 }
 
@@ -382,7 +392,7 @@ export async function getVerifySelfEligibility(address, provider) {
 // once mined; callers should re-check getClaimEligibility() afterward
 // since verifiedCitizen only flips true once this is actually mined.
 export async function verifySelfReal(signer) {
-  const openVerifier = await getContract("OpenVerifierV2", signer);
+  const openVerifier = await getContract("OpenVerifierV3", signer);
   const tx = await openVerifier.verifySelf();
   const receipt = await tx.wait();
   track("verify_wallet");
@@ -529,7 +539,7 @@ async function getLogsRange(provider, address, topic0, fromBlock, toBlock) {
 // block to the latest block.
 // v9 contracts can't have events before RoundAuctionV9 existed, so their
 // history scan starts there instead of at the v8 start (2M fewer blocks).
-const V9_NAMES = ["RoundAuctionV9", "GovernanceV9", "CompanyTreasuryV9", "CompanyDividendsV9", "OpenVerifierV2"];
+const V9_NAMES = ["RoundAuctionV9", "GovernanceV9", "CompanyTreasuryV9", "CompanyDividendsV9", "OpenVerifierV2", "OpenVerifierV3"];
 function startBlockFor(address) {
   const a = address.toLowerCase();
   const v9 = V9_NAMES.some((n) => (CONTRACT_ADDRESSES[n] || "").toLowerCase() === a);
