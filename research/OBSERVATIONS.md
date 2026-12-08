@@ -278,3 +278,10 @@ Analytics, so a mismatch is a signal to inspect (funding source, timing, wallet 
 **Limit.** The change removes a reason to leave; it does not bring anyone. Any rise in claims
 should be read together with traffic, not on its own.
 
+**First claim through open gates (9 Dec, 02:02): founder's own test, not an outside user.**
+Account 4 (the Fellowship lead's operating key, `0xd3569…2a2Da`) verified on fairround.xyz
+through OpenVerifierV3 and claimed 1,000 UNRIG. It held well under the old 0.0083 ETH minimum.
+The network fee was about $0.01. MetaMask's optional "added protection" was on, so the
+transaction went through its delegation contract, and the ordinary-wallets-only check still
+accepted it. This claim is excluded from outside-user counts.
+
