@@ -50,7 +50,7 @@ export default function NextStep() {
   let holderTask = false;
   if (!connected) {
     step = 1; title = t("Connect your wallet");
-    body = t("MetaMask on Arbitrum One. Connecting only shows your address; nothing moves without your OK. To claim the free UNRIG later, the wallet needs 0.0083 ETH there (checked, not taken).");
+    body = t("MetaMask on Arbitrum One. Connecting only shows your address; nothing moves without your OK. To claim the free UNRIG later, the wallet needs only a little ETH there for gas.");
     action = <Button small busy={connecting} onClick={connect} className="btn-wallet"><LockIcon open />{t("Connect wallet")}</Button>;
   } else if (!account) {
     return null; // reading the wallet's state
@@ -68,7 +68,7 @@ export default function NextStep() {
     action = { to: `/company/${r.company.id}`, text: t("Open {name}", { name: label(r.company) }) };
   } else if (!account.isVerified) {
     step = 2; title = t("Verify your wallet");
-    body = t("One transaction checks that the wallet holds 0.0083 ETH. Nothing is taken.");
+    body = t("One transaction, paid in gas. No minimum balance.");
     action = { to: "/invest", text: t("Verify now") };
   } else if (!account.alreadyClaimed) {
     step = 3; title = t("Claim your 1,000 UNRIG");

@@ -19,7 +19,7 @@ export default function Citizen() {
   const [stats] = useChain(getPublicStats, []);
   const [elig] = useChain((p) => (connected ? getClaimEligibility(address, p) : Promise.resolve(null)), [address, connected]);
   const [ethCheck] = useChain((p) => (connected ? getVerifySelfEligibility(address, p) : Promise.resolve(null)), [address, connected]);
-  // Version 9 verifies through OpenVerifierV2: at most 50 new citizens an
+  // Version 9 verifies through OpenVerifierV3 (open gates, no minimum balance): at most 50 new citizens an
   // hour, and a guardian can pause it.
   const [v2] = useChain((p) => (V9_LIVE ? getVerifier(p) : Promise.resolve(null)), []);
   const verifyTx = (s) => (V9_LIVE ? verifySelf(s) : verifySelfReal(s));
@@ -45,14 +45,14 @@ export default function Citizen() {
       <PageArt
         Icon={Vault}
         chips={[{ Icon: Lock, text: t("Nothing is taken") }, { Icon: KeyRound, text: t("Your keys stay with you") }]}
-        card={{ tag: t("What it costs"), title: t("Gas only: a fraction of a cent"), lines: [t("0.0083 ETH is checked, never moved."), t("1,000 UNRIG test credits, with no value.")] }}
+        card={{ tag: t("What it costs"), title: t("Gas only: a fraction of a cent"), lines: [t("No minimum balance: a little ETH for gas is enough."), t("1,000 UNRIG test credits, with no value.")] }}
       />
       </section>
 
       <ol className="journey" aria-label={t("The four steps")}>
         {[
           { Icon: Wallet, title: t("Connect"), fact: t("MetaMask on {network}", { network: ACTIVE_NETWORK.label }), done: connected },
-          { Icon: ShieldCheck, title: t("Verify"), fact: t("0.0083 ETH checked, not taken"), done: verified },
+          { Icon: ShieldCheck, title: t("Verify"), fact: t("Open to any ordinary wallet"), done: verified },
           { Icon: Coins, title: t("Claim"), fact: t("1,000 UNRIG, once"), done: claimed },
           { Icon: Gavel, title: t("Bid"), fact: t("Same price for everyone in a round"), done: false },
         ].map((s, i, all) => {
@@ -87,9 +87,9 @@ export default function Citizen() {
           <div className="stack-sm">
             <h2 className="h3">{t("Verify the wallet")}</h2>
             <p className="small">
-              {t("Verification checks that the wallet holds at least {min} ETH on {network}. Nothing is taken: the ETH stays in your wallet, and you only pay gas.", { min: ethCheck ? eth(ethCheck.minBalance) : "0.0083", network: ACTIVE_NETWORK.label })}
+              {t("Verification is one transaction on {network}. There's no minimum balance; you only need a little ETH for gas.", { min: ethCheck ? eth(ethCheck.minBalance) : "0.0083", network: ACTIVE_NETWORK.label })}
             </p>
-            <Muted small>{t("This is a balance check, not proof that you are one person: someone can verify several wallets. To slow that down, only ordinary wallets can verify and at most 50 an hour. Real-money launches will need proof of personhood; this demo says so openly.")}</Muted>
+            <Muted small>{t("Verification is not proof that you are one person: someone can verify several wallets. To slow that down, only ordinary wallets can verify and at most 50 an hour; after that, the rules protect each listing (one clearing price, capped and voted spending, recall). Real-money launches will need proof of personhood; this demo says so openly.")}</Muted>
             {connected && !verified && !verifyOpen && (
               <Notice tone="plain">{t("Self-verification is switched off at the moment, so new wallets can't verify.")}</Notice>
             )}
@@ -97,7 +97,7 @@ export default function Citizen() {
               <Notice tone="plain">{t("This hour's verifications are used up. Try again at the start of the next hour.")}</Notice>
             )}
             {connected && !verified && ethCheck && !ethCheck.eligible && (
-              <Notice tone="danger">{t("This wallet holds {have} ETH; it needs at least {min}. Add some ETH on {network}, then come back.", { have: eth(ethCheck.currentBalance), min: eth(ethCheck.minBalance), network: ACTIVE_NETWORK.label })}</Notice>
+              <Notice tone="danger">{t("This wallet has no ETH on {network}. Add a little for gas, then come back.", { have: eth(ethCheck.currentBalance), min: eth(ethCheck.minBalance), network: ACTIVE_NETWORK.label })}</Notice>
             )}
             {connected && !verified && ethCheck?.eligible && verifyOpen && !(v2 && v2.left === 0n) && (
               <div><Button busy={verify.busy} onClick={() => verify.run(() => verifyTx(signer))}>{t("Verify this wallet")}</Button></div>
