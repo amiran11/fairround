@@ -266,7 +266,14 @@ Search Console, 3 months: 22 impressions, 2 clicks, average position 2.2.
 - Claude: in the quiet weeks before any campaign, claims go from 0 to a handful at most; no
   farming worth noticing until a stress test is announced. The lower barrier only shows when
   something brings visitors to the page.
-- Founder: ___
+- Founder: open gates alone won't bring anyone; it only removes one reason to stop once a campaign
+  (an X post now, a Georgian TikTok series next week) brings people. The fear that bots would
+  attack as soon as the barrier fell will prove wrong.
+
+**How a bot attack would show.** Claims on-chain that never appear on the site: wallets that verify
+and claim without a matching `verify_wallet` / claim event in Google Analytics, i.e. calling the
+contracts directly. Caveat: ad blockers and privacy browsers also hide real visitors from
+Analytics, so a mismatch is a signal to inspect (funding source, timing, wallet age), not proof.
 
 **Limit.** The change removes a reason to leave; it does not bring anyone. Any rise in claims
 should be read together with traffic, not on its own.
