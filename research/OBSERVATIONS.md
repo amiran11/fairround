@@ -245,3 +245,29 @@ with two safety cues and a short card (PR #41).
 what a first-time viewer with that eye noticed, not how common the problem is. Like the first
 tester (25 Oct) and account G (10 Nov), his points are about understanding the flow before starting
 it, not about the contracts.
+
+## 2026-12-09 — Intervention: open gates (no minimum balance)
+
+**What changed.** From 9 Dec 2026, 01:45 Tbilisi time, a wallet no longer needs 0.0083 ETH to
+verify. OpenVerifierV3 replaces V2 (switched on through the 48-hour timelock, V2 paused). Kept:
+ordinary wallets only, at most 50 verifications an hour, the guardian's pause. Deploy record:
+`DEPLOY_OPEN_GATES.md`.
+
+**Why.** The minimum did little against farming (a balance check, not a deposit: one balance can be
+passed from wallet to wallet) while asking every newcomer to buy and bridge about $15 first. With
+no value at stake, protection is left to the rules after entry: one clearing price, spending
+capped at 5% per term behind a vote, a 5-day delay, recall.
+
+**Baseline before the change (Google Analytics, 9 Nov – 6 Dec):** 7 active users, 4 new
+(3 direct, 1 organic social), no claims by anyone outside the founder and invited testers.
+Search Console, 3 months: 22 impressions, 2 clicks, average position 2.2.
+
+**Predictions, written before any result:**
+- Claude: in the quiet weeks before any campaign, claims go from 0 to a handful at most; no
+  farming worth noticing until a stress test is announced. The lower barrier only shows when
+  something brings visitors to the page.
+- Founder: ___
+
+**Limit.** The change removes a reason to leave; it does not bring anyone. Any rise in claims
+should be read together with traffic, not on its own.
+
