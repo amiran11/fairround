@@ -285,3 +285,40 @@ The network fee was about $0.01. MetaMask's optional "added protection" was on, 
 transaction went through its delegation contract, and the ordinary-wallets-only check still
 accepted it. This claim is excluded from outside-user counts.
 
+
+## 2026-12-10 — Keyword thread: "what makes a token launch actually fair?"
+
+**What was posted.** 10 Dec, 20:07 Tbilisi time: an X thread written around search terms
+("fair token launch", "no presale", "no insider allocation", "one clearing price", "treasury
+cap"), with a glossy cyberpunk poster instead of the usual calm style. Tone: casual invitation,
+one "no cash value" line.
+
+**Predictions, written before any result:**
+- Founder: it will do better than any earlier post, mostly by drawing promoters and people
+  selling something.
+- Claude: more impressions than earlier posts, more than 5 sales pitches within 48 hours, at most
+  1 real claim.
+- Success bar (agreed): at least 2 new followers who are ordinary users (no promotion in the
+  bio, no pitch). Strong success: at least 1 of them verifies or claims.
+
+**Result after about 28 hours (12 Dec, 00:30):**
+- Paid-promotion accounts that engaged: **8** (accounts H–O). Every bio offers paid promotion
+  ("DM for collab", "token promoter", "marketing inquiries"); one impersonates a well-known
+  exchange founder as a "fan account", another uses a TV actor's photo. Three replied with the
+  standard opener ("love what you're building, DM me"); five followed and scrolled back through
+  older posts to like them. Not followed back, not answered.
+- Ordinary-user followers: **0**. Two accounts liked a post without following and are
+  unclassified.
+- Site visits from the thread: **0** (Google Analytics: no sessions on 10–11 Dec from any source).
+- Outside claims: **0**.
+- The promoters' own replies show 8–14 views, which suggests the thread barely reached anyone
+  beyond the promotion accounts.
+
+**Reading.** The founder's prediction held. Keyword copy plus a polished visual drew sellers
+within the first hour and no readers. Follower counts move with follow-for-follow scripts
+(15 → 20, expected to drift back), so new followers only count after 72 hours.
+
+**Decision.** The X visual style stays as it was; the glossy canvas is not adopted on this
+evidence. X is not the channel for the January stress test; next test is the founder on camera,
+in Georgian, on TikTok (earlier talking videos reached about 4,000 views a week; generated
+graphics reached none).
