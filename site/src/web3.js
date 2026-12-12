@@ -546,7 +546,14 @@ function startBlockFor(address) {
   return v9 && ACTIVE_NETWORK.v9DeploymentBlock ? ACTIVE_NETWORK.v9DeploymentBlock : DEPLOYMENT_BLOCK;
 }
 
-async function syncEventLogs(provider, address, topic0) {
+// History scans always go through the site's own read-only endpoints, even
+// when a wallet is connected. A wallet's connection (MetaMask's) caps each
+// eth_getLogs at ~10,000 blocks, so a scan from the deploy block meant over
+// a thousand requests per event type; the wallet throttled them and pages
+// like On-chain activity showed "Couldn't reach the network" to anyone with
+// a wallet connected. Reads don't need the wallet; only transactions do.
+async function syncEventLogs(_walletOrReadProvider, address, topic0) {
+  const provider = await getReadProvider();
   const key = logCacheKey(address, topic0);
   const START = startBlockFor(address);
   if (inflightSync.has(key)) return inflightSync.get(key);
@@ -602,7 +609,8 @@ export async function queryFilterChunked(contract, filter) {
 // Block number -> unix time, for dating events. Saved in this browser so
 // each block is fetched once.
 const BLOCK_TIME_KEY = `sx-blocktimes:v1:${ACTIVE_NETWORK.chainIdHex}`;
-export async function getBlockTimes(provider, blockNumbers) {
+export async function getBlockTimes(_walletOrReadProvider, blockNumbers) {
+  const provider = await getReadProvider(); // same reason as syncEventLogs
   let saved = {};
   try { saved = JSON.parse(window.localStorage.getItem(BLOCK_TIME_KEY) || "{}"); } catch { saved = {}; }
   const missing = [...new Set(blockNumbers)].filter((b) => saved[b] === undefined);
