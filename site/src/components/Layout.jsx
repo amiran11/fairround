@@ -8,6 +8,7 @@ import { LockIcon } from "./Icons.jsx";
 import Mark from "./Mark.jsx";
 import ConsentBanner from "./ConsentBanner.jsx";
 import NextStep from "./NextStep.jsx";
+import { ARTICLES } from "../learn/articles.js";
 
 const REPO = "https://github.com/amiran11/fairround";
 export const LINKS = {
@@ -120,6 +121,10 @@ export default function Layout() {
               <a href={LINKS.security} target="_blank" rel="noreferrer">{t("Security review")}</a>
               <a href={LINKS.paper} target="_blank" rel="noreferrer">{t("Research paper (SSRN)")}</a>
               <Link to="/stats">{t("On-chain activity")}</Link>
+            </p>
+            <p className="row" aria-label={t("Guides")}>
+              <span className="strong" style={{ color: "var(--ink)" }}>{t("Guides")}:</span>
+              {ARTICLES.map((a) => <Link key={a.slug} to={`/${a.slug}`} lang="en">{a.h1}</Link>)}
             </p>
             <p className="row" aria-label={t("Official community")}>
               <span className="strong" style={{ color: "var(--ink)" }}>{t("Official community")}:</span>

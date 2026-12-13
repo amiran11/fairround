@@ -6,4 +6,9 @@
   <url><loc>https://www.fairround.xyz/whitepaper</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.fairround.xyz/portfolio</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.fairround.xyz/market</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.fairround.xyz/anti-whale-token-sale</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.fairround.xyz/stop-token-sniping</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.fairround.xyz/uniform-price-vs-dutch-auction</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.fairround.xyz/token-sale-treasury</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.fairround.xyz/stats</loc><changefreq>daily</changefreq><priority>0.5</priority></url>
 </urlset>

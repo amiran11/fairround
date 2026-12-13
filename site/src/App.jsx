@@ -11,6 +11,8 @@ import Rules from "./pages/Rules.jsx";
 import Stats from "./pages/Stats.jsx";
 import WhitePaper from "./pages/WhitePaper.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Guide from "./pages/Guide.jsx";
+import { ARTICLES } from "./learn/articles.js";
 
 export default function App() {
   return (
@@ -29,6 +31,7 @@ export default function App() {
             <Route path="rules" element={<Rules />} />
             <Route path="stats" element={<Stats />} />
             <Route path="whitepaper" element={<WhitePaper />} />
+            {ARTICLES.map((a) => <Route key={a.slug} path={a.slug} element={<Guide slug={a.slug} />} />)}
             {/* Version 8 was retired from the site; old links go home. */}
             <Route path="v8/*" element={<Navigate to="/" replace />} />
             {/* The old live screen's address. */}
