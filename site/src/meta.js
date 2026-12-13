@@ -1,15 +1,20 @@
-// Per-page <title> and description, so shared links and search results
-// say what the page is.
+// Per-page <title>, description and canonical link, so shared links and
+// search results say what the page is. scripts/prerender.mjs writes the
+// same tags into static HTML at build time for the main pages.
 import { useEffect } from "react";
 
 const SITE = "FairRound";
+import { HOME_TITLE } from "./siteMeta.js";
 
-export function usePageTitle(title, description) {
+// fullTitle: use the title as given, without " — FairRound" after it.
+export function usePageTitle(title, description, fullTitle = false) {
   useEffect(() => {
-    document.title = title ? `${title} — ${SITE}` : `${SITE} — the on-chain IPO exchange for crypto projects`;
+    document.title = title ? (fullTitle ? title : `${title} — ${SITE}`) : HOME_TITLE;
     if (description) {
       const tag = document.querySelector('meta[name="description"]');
       if (tag) tag.setAttribute("content", description);
     }
-  }, [title, description]);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", `https://www.fairround.xyz${window.location.pathname.replace(/\/+$/, "") || "/"}`);
+  }, [title, description, fullTitle]);
 }

@@ -645,6 +645,7 @@ export default {
   "Official community": "ოფიციალური საზოგადოება",
   "Telegram channel": "Telegram არხი",
   "Telegram group": "Telegram ჯგუფი",
+  "Guides": "გზამკვლევები",
   "These are our only official accounts. Nobody from the project will ever ask for your secret phrase or message you first about money.": "ეს ჩვენი ერთადერთი ოფიციალური ანგარიშებია. პროექტიდან არავინ არასდროს მოგთხოვთ საიდუმლო ფრაზას და არ მოგწერთ პირველი ფულთან დაკავშირებით.",
   "48-hour timelock": "48-საათიანი დაყოვნება",
   "7 contracts, source-verified": "7 კონტრაქტი, დადასტურებული კოდით",

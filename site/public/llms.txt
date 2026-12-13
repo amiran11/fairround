@@ -7,11 +7,18 @@ The site is available in English and Georgian (ქართული). Pages are
 ## Pages
 
 - [Listings](https://www.fairround.xyz/): all listed demo projects, their round stage, units sold and the raise
-- [Become an investor](https://www.fairround.xyz/invest): verify a wallet (it must hold at least 0.0083 ETH on Arbitrum One; nothing is taken) and claim 1,000 UNRIG test credits, once per wallet
+- [Become an investor](https://www.fairround.xyz/invest): verify an ordinary wallet on Arbitrum One (no minimum balance; you pay only gas; at most 50 new wallets an hour) and claim 1,000 UNRIG test credits, once per wallet
 - [Rules](https://www.fairround.xyz/rules): the rules the contracts enforce, in plain words
 - [White paper](https://www.fairround.xyz/whitepaper): how FairRound works and what isn't solved yet
 - [Market](https://www.fairround.xyz/market): units listed for sale by their holders
 - [Portfolio](https://www.fairround.xyz/portfolio): look up the units, bids, votes and roles of any address
+
+## Guides
+
+- [Anti-whale token sales](https://www.fairround.xyz/anti-whale-token-sale): what a per-round cap, one clearing price and pro-rata fills do, and what they don't
+- [How to stop sniper bots at a token launch](https://www.fairround.xyz/stop-token-sniping): removing the reward for speed with uniform-price rounds
+- [Uniform-price auction vs Dutch auction](https://www.fairround.xyz/uniform-price-vs-dutch-auction): two ways to price a token sale
+- [Where the money goes after a token sale](https://www.fairround.xyz/token-sale-treasury): a treasury holders control, with a 5-day delay and a 5% cap per term
 
 ## Key rules
 
@@ -30,7 +37,7 @@ The contract names are from the project's first version, Sakartvelo Exchange.
 - GovernanceV9: 0x2fd99a2328866E458Cbc38266c9ff49319A7613b
 - CompanyTreasuryV9: 0xD2107dEE7EA2E8038F7778f63Cf6Eee659dB1F29
 - CompanyDividendsV9: 0x91B05614ae7c6cA516820317aDf3D03cCa056C73
-- OpenVerifierV2: 0x0d07CB79b17229d6301E96dBfEDf09e76c9d68C7
+- OpenVerifierV3: 0xBd47FBF9A9bf3C2311872319eD5313ee9C785698 (no minimum balance; replaced OpenVerifierV2, 0x0d07CB79b17229d6301E96dBfEDf09e76c9d68C7)
 - FairRoundTimelock (owner, 48-hour delay): 0x15FC689FD5ba86D3FC052E6E1E7b48623c17732A
 - VotedUnrig (vUNRIG): 0xe945B87f8B506B05Eb50c5d19ffe954398E49684. A freely transferable demo token created only by burning UNRIG that a holder vote paid out of a treasury of a listing with at least 9 units. One-way: not backed, not redeemable, not an investment, no promise of price. Free claims, refunds and dividends can never be converted. Public test from 31 October 2026.
 
